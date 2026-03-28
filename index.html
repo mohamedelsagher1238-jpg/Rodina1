@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض رودينا الفني الملكي 💜⚜️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&family=Dancing+Script:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #2e1065;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23b59410' fill-opacity='0.1'%3E%3Cpath d='M0 0h80v80H0V0zm1 1v78h78V1H1zm1 1v76h76V2H2zm1 1v74h74V3H3zm1 1v72h72V4H4zm1 1v70h70V5H5zm1 1v68h68V6H6zm1 1v66h66V7H7zm1 1v64h66V8H8zm1 1v62h62V9H9zm1 1v60h60V10H10zm1 1v58h58V11H11zm1 1v56h56V12H12zm1 1v54h54V13H13zm1 1v52h52V14H14zm1 1v50h50V15H15zm1 1v48h48V16H16zm1 1v46h46V17H17zm1 1v44h44V18H18zm1 1v42h42V19H19zm1 1v40h40V20H20zm1 1v38h38V21H21zm1 1v36h36V22H22zm1 1v34h34V23H23zm1 1v32h32V24H24zm1 1v30h30V25H25zm1 1v28h28V26H26zm1 1v26h26V27H27zm1 1v24h24V28H28zm1 1v22h22V29H29zm1 1v20h20V30H30zm1 1v18h18V31H31zm1 1v16h16V32H32zm1 1v14h14V33H33zm1 1v12h12V34H34zm1 1v10h10V35H35zm1 1v8h8V36H36zm1 1v6h6V37H37zm1 1v4h4V38H38zm1 1v2h2V39H39z'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            color: #f3e8ff;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        #lock-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #2e1065; z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .login-box {
+            background: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 15px;
+            backdrop-filter: blur(10px); border: 1px solid #b59410; text-align: center;
+        }
+        .login-box h2 { font-family: 'Amiri', serif; }
+        .login-box input { padding: 10px; border-radius: 5px; border: none; margin-top: 15px; text-align: center; font-size: 1.2rem; font-family: 'Cairo'; }
+        .login-box button { margin-top: 15px; padding: 10px 25px; background: #b59410; color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Cairo'; font-weight: bold; }
+
+        #main-app { display: none; width: 100%; flex-direction: column; align-items: center; }
+
+        nav {
+            width: 100%; background: rgba(46, 16, 101, 0.95); padding: 18px 0;
+            position: sticky; top: 0; z-index: 999; border-bottom: 3px solid #b59410;
+        }
+        .nav-content { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .nav-btn {
+            background: none; border: 1px solid #b59410; color: #dab6fc;
+            padding: 8px 20px; border-radius: 12px; cursor: pointer; font-family: 'Cairo';
+            font-size: 1rem; transition: 0.4s ease; font-weight: bold;
+        }
+        .nav-btn.active { background: #b59410; color: white; box-shadow: 0 0 15px rgba(181, 148, 16, 0.5); }
+
+        .header { text-align: center; padding: 60px 20px 20px; }
+        .header h1 { font-family: 'Amiri', serif; font-size: 4rem; color: #e9d5ff; text-shadow: 0 8px 25px rgba(0,0,0,0.7); margin: 0; }
+        .header p { font-size: 1.2rem; }
+        .instruction-tag { background: rgba(181, 148, 16, 0.2); color: #b59410; padding: 10px 25px; border-radius: 30px; margin-top: 15px; border: 1px solid #b59410; display: inline-block; animation: pulse 2s infinite; font-weight: bold; font-size: 1.1rem; }
+
+        .page-section { display: none; width: 95%; max-width: 1200px; flex-direction: column; align-items: center; animation: fadeIn 0.6s ease; }
+        .page-section.active { display: flex; }
+
+        .info-container {
+            background: rgba(255, 255, 255, 0.05); border: 2px solid #b59410;
+            padding: 40px; border-radius: 20px; margin-top: 40px; text-align: center;
+            backdrop-filter: blur(5px); max-width: 800px; line-height: 1.8;
+        }
+        .info-container h2 { color: #b59410; font-family: 'Amiri', serif; font-size: 2.8rem; margin-bottom: 20px; }
+        .info-item { font-size: 1.4rem; margin: 15px 0; color: #f3e8ff; }
+        .info-item span { color: #dab6fc; font-weight: bold; }
+        .bio-text { font-style: italic; color: #e9d5ff; font-size: 1.3rem; border-top: 1px solid rgba(181, 148, 16, 0.3); padding-top: 20px; margin-top: 20px; font-family: 'Amiri', serif; }
+
+        .art-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; width: 100%; padding: 40px 0; }
+        .art-card { 
+            background: #fdfaf5; padding: 10px; border: 12px solid #4a2c0f; 
+            border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23b59410' fill-opacity='0.4'%3E%3Cpath d='M0 0h100v100H0V0zm10 10v80h80V10H10z'/%3E%3C/g%3E%3C/svg%3E") 35 round; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6); cursor: pointer; transition: 0.3s ease;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .art-card img { width: 100%; height: 350px; object-fit: cover; border: 3px solid #fff; }
+        
+        .signature {
+            font-family: 'Aref Ruqaa', cursive;
+            font-size: 1.3rem;
+            color: #ff69b4;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .magic-signature-wrapper { margin-top: 20px; display: flex; justify-content: center; }
+        .magic-signature-svg { width: 280px; height: auto; }
+        .signature-path {
+            fill: none; stroke: #b59410; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: drawName 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+            filter: drop-shadow(0 0 8px rgba(181, 148, 16, 0.8));
+        }
+        @keyframes drawName { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; width: 100%; padding: 40px 0; }
+        .video-card { background: rgba(255,255,255,0.05); border: 1px solid #b59410; border-radius: 15px; overflow: hidden; text-align: center; cursor: pointer; transition: 0.3s; position: relative; }
+        .video-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+        .video-thumb { height: 180px; background: #000; overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative; }
+        .video-thumb video { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .play-overlay { position: absolute; font-size: 2.5rem; color: #b59410; text-shadow: 0 0 10px rgba(0,0,0,0.8); pointer-events: none; z-index: 2; }
+        .video-title { padding: 12px; font-size: 1.1rem; color: #e9d5ff; border-top: 1px solid rgba(181, 148, 16, 0.3); font-weight: bold; font-family: 'Amiri', serif; }
+
+        .sky-section h2 { font-family: 'Amiri', serif; font-size: 2.5rem; }
+        .sky-section { width: 100%; padding: 40px 0; text-align: center; }
+        .sky-slideshow-container { width: 100%; max-width: 800px; height: 500px; margin: 0 auto; position: relative; border-radius: 25px; border: 6px solid #fff; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.6); background: #000; }
+        .sky-slideshow-container img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease; }
+        .sky-slideshow-container img.active { opacity: 1; }
+
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; z-index: 5000; justify-content: center; align-items: center; flex-direction: column; }
+        #overlay-media { max-width: 90%; max-height: 70vh; border: 2px solid #b59410; border-radius: 10px; }
+        .close-btn { position: absolute; top: 20px; right: 30px; color: white; font-size: 45px; cursor: pointer; }
+        .dl-btn { margin-top: 20px; padding: 12px 35px; background: #b59410; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; font-family: 'Cairo'; }
+
+        footer { padding: 60px; text-align: center; color: #dab6fc; font-weight: bold; }
+        .heart { color: #ff4d4d; animation: beat .3s infinite alternate; display: inline-block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } }
+        @keyframes beat { to { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="login-box">
+            <h2>هذا المعرض خاص جداً 💜⚜️</h2>
+            <input type="password" id="passInput" placeholder="أدخل الكود هنا">
+            <br>
+            <button onclick="checkPass()">دخول الملكة</button>
+            <p id="error-msg" style="color: #ff4d4d; display: none; margin-top: 15px;">عذراً، الكود غير صحيح!</p>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <nav>
+            <div class="nav-content">
+                <button class="nav-btn active" onclick="showSection('gallery-section', this)">🖼️ المعرض الفني</button>
+                <button class="nav-btn" onclick="showSection('video-section', this)">🎬 الفيديوهات</button>
+                <button class="nav-btn" onclick="showSection('info-section', this)">👑 عن المبدعة</button>
+            </div>
+        </nav>
+
+        <div class="header">
+            <h1>معرض رودينا الفني</h1>
+            <p>إلى المبدعة رودينا، صاحبة الريشة الذهبية 💜⚜️</p>
+            <div class="instruction-tag">✨ اضغط علي الصوره علشان تكبر الصوره وتحملها ✨</div>
+        </div>
+
+        <section id="info-section" class="page-section">
+            <div class="info-container">
+                <h2>بطاقة تعريف رودي 👑</h2>
+                <div class="info-item">📅 ميلاد النور: <span>21 / 11 / 2009</span></div>
+                <div class="info-item">💜 اللون المفضل: <span>البنفسجي (لون الملوك والأناقة)</span></div>
+                <div class="info-item">🎨 الشغف: <span>الرسم، الشعر، وتأمل سحر البحر</span></div>
+                <div class="bio-text">
+                    "رودينا.. روحٌ فنانة وُلدت في أواخر الخريف لتزهر إبداعاً، 
+                    تمزج بين سحر الريشة وبلاغة الكلمة، وتجد في عمق البحر وهدوء اللون البنفسجي وطناً لخيالاتها الواسعة."
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery-section" class="page-section active">
+            <div class="art-gallery">
+                <div class="art-card" onclick="openMedia('7.jpeg', 'img')"><img src="7.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('10.jpeg', 'img')"><img src="10.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('11.jpeg', 'img')"><img src="11.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('12.jpeg', 'img')"><img src="12.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('13.jpeg', 'img')"><img src="13.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('14.jpeg', 'img')"><img src="14.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('15.jpeg', 'img')"><img src="15.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('16.jpeg', 'img')"><img src="16.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('17.jpeg', 'img')"><img src="17.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('18.jpeg', 'img')"><img src="18.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('19.jpeg', 'img')"><img src="19.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('20.jpeg', 'img')"><img src="20.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('21.jpeg', 'img')"><img src="21.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('22.jpeg', 'img')"><img src="22.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('26.jpeg', 'img')"><img src="26.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('WhatsApp Image 2026-03-28 at 11.08.11 AM.jpeg', 'img')"><img src="WhatsApp Image 2026-03-28 at 11.08.11 AM.jpeg"><div class="signature">Rodina</div></div>
+                <div class="art-card" onclick="openMedia('WhatsApp Image 2026-03-28 at 11.08.11 AM (1).jpeg', 'img')"><img src="WhatsApp Image 2026-03-28 at 11.08.11 AM (1).jpeg"><div class="signature">Rodina</div></div>
+            </div>
+
+            <div class="sky-section">
+                <h2>☁️  السماء  ☁️</h2>
+                <div class="sky-slideshow-container">
+                    <img src="1.jpeg"><img src="2.jpeg"><img src="3.jpeg"><img src="4.jpeg"><img src="5.jpeg"><img src="6.jpeg"><img src="8.jpeg"><img src="9.jpeg"><img src="23.jpeg"><img src="24.jpeg"><img src="25.jpeg">
+                </div>
+            </div>
+        </section>
+
+        <section id="video-section" class="page-section">
+            <div class="video-grid">
+                <div class="video-card" onclick="openMedia('ssstik.io_@9i9.s_1774679557426.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@9i9.s_1774679557426.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">لا السيف يفعل بي ⚔️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@3eeee77_1774679577178.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@3eeee77_1774679577178.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">فوق مكارمنا 🚩</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@2.vil.x_1774679592741.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@2.vil.x_1774679592741.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">حكمة الشافعي 📜</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@cor1lo_1774679688759.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@cor1lo_1774679688759.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">يا مولعاً بالغضب 🛡️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@abo_sofyan_0_1774679805408.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@abo_sofyan_0_1774679805408.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">أوصيك بالودق 🌧️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@17kons_1774680025606.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@17kons_1774680025606.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">سيف الهيجا ⚔️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@its.nelover_1774680048953.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@its.nelover_1774680048953.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">ألا موتٌ يُباع 🌑</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@.3w_a_1774680069612.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@.3w_a_1774680069612.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">أغمدتُها 🖋️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@elban_brahim_1774680102505.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@elban_brahim_1774680102505.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">السيف في الغمد 🏺</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@cvn_156_1774680319329.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@cvn_156_1774680319329.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">يا فتناً بالحب 🌹</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@mhmed.saif_1774679658552.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@mhmed.saif_1774679658552.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">فصاحة المتنبي 🎙️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@maxammo1_1774680211548.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@maxammo1_1774680211548.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">تطاول ليلك ✨</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@mhmed.saif_1774680002497.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@mhmed.saif_1774680002497.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">سيعلم الجمع 🚩</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@mohand.abdu16_1774680299288.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@mohand.abdu16_1774680299288.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">عزة النفس 🦅</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@nolight731_1774679957870.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@nolight731_1774679957870.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">ذكرتك والرماح ⚔️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@nolight731_1774680285008.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@nolight731_1774680285008.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">فخر عنترة 🛡️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@jjlmio_1774680237726.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@jjlmio_1774680237726.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">بلاغة الشعر 🖋️</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@kaido._.5_1774679703673.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@kaido._.5_1774679703673.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">عيون الأدب 🏺</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@li0.ly_1774679765035.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@li0.ly_1774679765035.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">بحر القصيد 🌊</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@zxraoy_1774679724318.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@zxraoy_1774679724318.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">يا عزة النفس 🌙</div></div>
+                <div class="video-card" onclick="openMedia('ssstik.io_@yousef_harpyi_1774680386142.mp4', 'vid')"><div class="video-thumb"><video src="ssstik.io_@yousef_harpyi_1774680386142.mp4" muted preload="metadata"></video><div class="play-overlay">▶</div></div><div class="video-title">عرف الحبيب مقامه 🌹</div></div>
+            </div>
+        </section>
+
+        <footer>
+            صُنع خصيصاً لرودينا الغالية بكل حب وتقدير <span class="heart">❤</span>
+        </footer>
+    </div>
+
+    <div id="overlay">
+        <span class="close-btn" onclick="closeMedia()">&times;</span>
+        <div id="media-box" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
+    </div>
+
+    <script>
+        function checkPass() {
+            if (document.getElementById("passInput").value === "11/21") {
+                sessionStorage.setItem("isLoggedIn", "true");
+                unlockApp();
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function unlockApp() {
+            document.getElementById("lock-screen").style.display = "none";
+            document.getElementById("main-app").style.display = "flex";
+            startSkySlideshow();
+        }
+
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function startSkySlideshow() {
+            let current = 0;
+            const slides = document.querySelectorAll(".sky-slideshow-container img");
+            slides.forEach((img, index) => {
+                img.classList.remove("active");
+                if (index === 0) img.classList.add("active");
+            });
+            if(slides.length > 0) {
+                setInterval(() => {
+                    slides[current].classList.remove("active");
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add("active");
+                }, 3000);
+            }
+        }
+
+        function openMedia(src, type) {
+            const overlay = document.getElementById('overlay');
+            const box = document.getElementById('media-box');
+            overlay.style.display = 'flex';
+            if (type === 'img') {
+                box.innerHTML = `
+                    <img src="${src}" id="overlay-media">
+                    <div class="magic-signature-wrapper">
+                        <svg class="magic-signature-svg" viewBox="0 0 300 100">
+                            <text x="50%" y="70%" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="65" fill="none" stroke="#b59410" stroke-width="2.5" class="signature-path">
+                                rody
+                            </text>
+                        </svg>
+                    </div>
+                    <a href="${src}" download class="dl-btn">تحميل اللوحة 📥</a>
+                `;
+            } else {
+                box.innerHTML = `
+                    <video id="overlay-media" controls autoplay style="width:100%; max-height:75vh;">
+                        <source src="${src}" type="video/mp4">
+                    </video>
+                    <a href="${src}" download class="dl-btn">حفظ الفيديو 📥</a>
+                `;
+            }
+        }
+
+        function closeMedia() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('media-box').innerHTML = '';
+        }
+
+        window.onload = function() {
+            if (sessionStorage.getItem("isLoggedIn") === "true") unlockApp();
+        };
+
+        document.getElementById("passInput").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") checkPass();
+        });
+    </script>
+</body>
+</html>
